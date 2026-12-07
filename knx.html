@@ -86,6 +86,7 @@
     .subheading { font-size: 15px; color: var(--muted); line-height: 1.75; max-width: 600px; margin-top: var(--s1); }
     .subheading--dark { color: #4a5568; }
     .section-head { margin-bottom: var(--s5); }
+    .section-head:not(.section-head--center) { border-left: 3px solid var(--blue); padding-left: 16px; }
     .section-head--center { text-align: center; }
     .section-head--center .subheading { margin-left: auto; margin-right: auto; }
 
@@ -237,9 +238,9 @@
       transition: var(--transition);
     }
     .feature-card:hover {
-      border-color: rgba(106,180,42,0.35);
+      border-color: rgba(0,107,182,0.5);
       transform: translateY(-3px);
-      box-shadow: 0 8px 28px rgba(0,0,0,0.3);
+      box-shadow: 0 8px 28px rgba(0,0,0,0.3), 0 0 0 1px rgba(0,107,182,0.3);
     }
     .feature-card__icon {
       width: 48px;
