@@ -61,9 +61,8 @@
   }
   </script>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;600;700;800&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://api.fontshare.com">
+  <link href="https://api.fontshare.com/v2/css?f[]=clash-grotesk@400,500,600,700&f[]=switzer@300,400,500,600,700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
   <style>
@@ -85,8 +84,8 @@
       --border:      rgba(255,255,255,0.09);
 
       /* Typografie */
-      --f-display: 'Chakra Petch', sans-serif;
-      --f-body:    'Montserrat', sans-serif;
+      --f-display: 'Clash Grotesk', sans-serif;
+      --f-body:    'Switzer', sans-serif;
 
       /* Spacing (násobky 8px) */
       --s1:  8px;
@@ -227,10 +226,6 @@
     /* Blok záhlaví sekce */
     .section-head {
       margin-bottom: var(--s5);
-    }
-    .section-head:not(.section-head--center) {
-      border-left: 3px solid var(--blue);
-      padding-left: 16px;
     }
     .section-head--center {
       text-align: center;
@@ -677,11 +672,6 @@
       height: 390px;
       border-radius: var(--radius-lg);
       overflow: hidden;
-      box-shadow: 0 0 0 0 rgba(0,107,182,0);
-      transition: box-shadow 0.3s ease, transform 0.3s ease;
-    }
-    .srv-card:hover {
-      box-shadow: 0 0 0 2px var(--blue), 0 12px 32px rgba(0,107,182,0.22);
     }
     @media (max-width: 1024px) { .srv-card { flex: 0 0 calc(50% - 8px); } }
     @media (max-width: 560px)  { .srv-card { flex: 0 0 82%; } }
@@ -1934,9 +1924,9 @@
   <div id="successPopup" style="display:none;position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,0.6);align-items:center;justify-content:center;padding:24px;">
     <div style="background:#162236;border:1px solid rgba(255,255,255,0.1);border-radius:20px;padding:48px 40px;max-width:420px;width:100%;text-align:center;box-shadow:0 24px 64px rgba(0,0,0,0.5);">
       <div style="width:64px;height:64px;border-radius:50%;background:rgba(106,180,42,0.15);border:2px solid #6ab42a;display:flex;align-items:center;justify-content:center;margin:0 auto 24px;font-size:28px;color:#6ab42a;">✓</div>
-      <h3 style="font-family:'Chakra Petch',sans-serif;font-size:22px;font-weight:700;color:#fff;margin-bottom:12px;">Poptávka odeslána!</h3>
+      <h3 style="font-family:'Clash Grotesk',sans-serif;font-size:22px;font-weight:700;color:#fff;margin-bottom:12px;">Poptávka odeslána!</h3>
       <p style="font-size:15px;color:rgba(255,255,255,0.65);line-height:1.7;margin-bottom:32px;">Ozveme se vám co nejdříve.</p>
-      <button onclick="document.getElementById('successPopup').style.display='none';" style="padding:13px 32px;border-radius:50px;background:#6ab42a;color:#fff;font-size:14px;font-weight:600;border:none;cursor:pointer;font-family:'Montserrat',sans-serif;">Zavřít</button>
+      <button onclick="document.getElementById('successPopup').style.display='none';" style="padding:13px 32px;border-radius:50px;background:#6ab42a;color:#fff;font-size:14px;font-weight:600;border:none;cursor:pointer;font-family:'Switzer',sans-serif;">Zavřít</button>
     </div>
   </div>
 
