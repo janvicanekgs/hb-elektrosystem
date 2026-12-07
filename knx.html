@@ -27,7 +27,7 @@
       --dark-3:      #1e2f45;
       --green:       #6ab42a;
       --green-dark:  #5a9a22;
-      --blue:        #1a6aba;
+      --blue:        #006bb6;
       --white:       #ffffff;
       --light-bg:    #f4f6f8;
       --text:        #e8ecf0;
@@ -255,6 +255,8 @@
     }
     .feature-card__body h3 { font-size: 15px; font-weight: 700; color: var(--white); margin-bottom: 4px; }
     .feature-card__body p { font-size: 13px; color: var(--muted); line-height: 1.6; }
+    .feature-card:nth-child(even) .feature-card__icon { background: rgba(0,107,182,0.12); color: var(--blue); }
+    .why-item__num { background: var(--blue); }
 
     @media (max-width: 860px) { .features-grid { grid-template-columns: 1fr 1fr; } }
     @media (max-width: 540px) { .features-grid { grid-template-columns: 1fr; } }
@@ -334,6 +336,7 @@
               <a href="silnoproud.html" class="nav__dropdown-item"><i class="fas fa-bolt"></i> Silnoproud</a>
               <a href="slaboproud.html" class="nav__dropdown-item"><i class="fas fa-network-wired"></i> Slaboproud</a>
               <a href="mar.html" class="nav__dropdown-item"><i class="fas fa-sliders-h"></i> MaR</a>
+              <a href="nabijeni.html" class="nav__dropdown-item"><i class="fas fa-charging-station"></i> Nabíjecí stanice EV</a>
             </div>
           </li>
           <li><a href="knx.html" class="nav__link">KNX</a></li>
