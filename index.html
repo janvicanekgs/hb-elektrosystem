@@ -604,6 +604,91 @@
     }
 
     /* ================================================
+       HERO RAYCAST – nové prvky
+    ================================================ */
+    .hero__overlay { background: rgba(13,25,39,0.90) !important; }
+    .hero__slide { animation: none !important; opacity: 0.12 !important; filter: saturate(0.2) brightness(0.8) !important; }
+
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(0,107,182,0.12);
+      border: 1px solid rgba(0,107,182,0.35);
+      border-radius: 20px; padding: 6px 16px; margin-bottom: 28px;
+      font-size: 11px; font-weight: 600; letter-spacing: 1.2px;
+      text-transform: uppercase; color: rgba(255,255,255,0.72);
+    }
+    .hero-badge__dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--blue); display: inline-block; flex-shrink: 0;
+    }
+    .hero__title--center {
+      text-align: center; max-width: 620px;
+      letter-spacing: -2px; margin-bottom: 16px;
+      font-size: clamp(36px, 5.5vw, 64px);
+    }
+    .hero__title--blue { color: var(--blue); }
+    .hero__sub--center {
+      text-align: center; margin: 0 auto 32px; max-width: 400px;
+    }
+    .hero-phone-wrap { position: relative; display: flex; justify-content: center; }
+    .hero-phone-glow {
+      position: absolute; top: 50%; left: 50%;
+      transform: translate(-50%,-50%);
+      width: 300px; height: 300px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(0,107,182,0.22) 0%, transparent 68%);
+      pointer-events: none; z-index: 0;
+    }
+    .hero-phone {
+      position: relative; width: 200px; background: #0a1520;
+      border-radius: 42px; border: 1.5px solid rgba(255,255,255,0.1);
+      box-shadow: 0 40px 80px rgba(0,0,0,0.6), inset 0 0 0 1px rgba(255,255,255,0.03);
+      overflow: hidden; z-index: 1;
+    }
+    .hero-phone__island { display: flex; justify-content: center; padding: 12px 0 0; margin-bottom: 2px; }
+    .hero-phone__island::after {
+      content: ''; display: block; width: 90px; height: 28px;
+      background: #000; border-radius: 20px;
+    }
+    .hero-phone__screen { padding: 0 14px 16px; }
+    .hero-phone__header {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 14px; padding-top: 4px;
+    }
+    .hero-phone__app-label {
+      font-size: 8px; text-transform: uppercase; letter-spacing: 1px;
+      color: rgba(255,255,255,0.3); margin-bottom: 2px; font-family: var(--f-body);
+    }
+    .hero-phone__app-room {
+      font-size: 14px; font-weight: 700; color: white;
+      font-family: var(--f-display); letter-spacing: -0.3px;
+    }
+    .hero-phone__user-btn {
+      width: 28px; height: 28px; border-radius: 50%;
+      background: rgba(255,255,255,0.07);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 11px; color: rgba(255,255,255,0.5);
+    }
+    .hero-phone__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+    .hero-phone__home { display: flex; justify-content: center; padding: 8px 0 10px; }
+    .hero-phone__home::after {
+      content: ''; display: block; width: 40px; height: 4px;
+      background: rgba(255,255,255,0.12); border-radius: 2px;
+    }
+    .hero-room-btn {
+      background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 13px; padding: 10px 10px 9px; cursor: pointer;
+      transition: background 0.22s ease, border-color 0.22s ease;
+      display: flex; flex-direction: column; gap: 4px;
+    }
+    .hero-room-btn i { font-size: 17px; color: rgba(255,255,255,0.4); transition: color 0.22s ease; display: block; }
+    .hero-room-btn__label { font-size: 9px; font-weight: 600; color: rgba(255,255,255,0.7); font-family: var(--f-body); line-height: 1; }
+    .hero-room-btn__status { font-size: 8px; color: rgba(255,255,255,0.25); font-family: var(--f-body); line-height: 1; transition: color 0.22s ease; }
+    .hero-room-btn.active { background: rgba(0,107,182,0.45); border-color: rgba(0,107,182,0.55); }
+    .hero-room-btn.active i { color: rgba(255,255,255,0.9); }
+    .hero-room-btn.active .hero-room-btn__label { color: white; }
+    .hero-room-btn.active .hero-room-btn__status { color: rgba(255,255,255,0.55); }
+
+    /* ================================================
        SEKCE: NAŠE SLUŽBY
     ================================================ */
     .services-carousel-wrap {
@@ -1080,8 +1165,8 @@
     @keyframes tk-right { from { transform: translateX(-50%); } to { transform: translateX(0);    } }
     .ticker-item {
       flex-shrink: 0;
-      display: flex; align-items: center; gap: 9px;
-      height: 50px; padding: 0 24px;
+      display: flex; align-items: center; justify-content: center; gap: 9px;
+      height: 50px; padding: 0 28px;
       border: 1px solid rgba(255,255,255,0.08);
       border-radius: 8px;
       background: rgba(255,255,255,0.02);
@@ -1149,43 +1234,90 @@
   </nav>
 
   <!-- ================================================
-       HERO
+       HERO – Raycast style
   ================================================ -->
   <section class="hero">
-    <!-- Hero fotka – jedna fixní -->
     <div class="hero__slide" style="background-image:url('/images/hero2.jpg'); background-position: center;"></div>
     <div class="hero__overlay"></div>
-    <div class="container">
-      <div class="hero__content reveal">
-        <h1 class="hero__title">
-          Elektroinstalace<br>
-          pro moderní<br>
-          domy i firmy
-        </h1>
-        <p class="hero__sub">
-          Silnoproud, slaboproud, KNX automatizace a MaR.<br>
-          Kompletní řešení od projektu až po realizaci —
-          <strong>po celé České republice.</strong>
-        </p>
-        <div class="hero__actions">
-          <a href="kontakt.html" class="btn btn-primary">Nezávazná poptávka</a>
-          <a href="reference.html" class="btn btn-outline">Naše realizace</a>
-        </div>
-        <div class="hero__stats" id="heroStats">
-          <div>
-            <div class="hero__stat-num" id="statYears" data-target="20">0+</div>
-            <div class="hero__stat-lbl">let zkušeností</div>
+    <!-- Světelné efekty na fotce -->
+    <div id="heroLightFx" style="position:absolute;inset:0;pointer-events:none;z-index:1;transition:background 0.65s ease;"></div>
+
+    <div class="container" style="display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:72px;padding-bottom:64px;padding-left:24px;padding-right:24px;width:100%;max-width:100%;position:relative;z-index:2;">
+
+      <!-- Badge -->
+      <div class="hero-badge">
+        <span class="hero-badge__dot"></span>
+        KNX &middot; Chytrý dům &middot; Komplexní elektro
+      </div>
+
+      <!-- Headline -->
+      <h1 class="hero__title hero__title--center">
+        Vše pod<br><span class="hero__title--blue">kontrolou.</span>
+      </h1>
+
+      <!-- Subtext -->
+      <p class="hero__sub hero__sub--center">
+        Chytré domácnosti, KNX systémy a komplexní<br>elektroinstalace. Na klíč.
+      </p>
+
+      <!-- CTA tlačítka -->
+      <div class="hero__actions" style="justify-content:center;margin-bottom:44px;">
+        <a href="kontakt.html" class="btn btn-primary">Nezávazná poptávka</a>
+        <a href="reference.html" class="btn btn-outline">Naše realizace</a>
+      </div>
+
+      <!-- Phone mockup -->
+      <div class="hero-phone-wrap">
+        <div class="hero-phone-glow"></div>
+        <div class="hero-phone" id="heroPhone">
+          <div class="hero-phone__island"></div>
+          <div class="hero-phone__screen">
+            <div class="hero-phone__header">
+              <div>
+                <div class="hero-phone__app-label">H&amp;B Smart</div>
+                <div class="hero-phone__app-room">Dům</div>
+              </div>
+              <div class="hero-phone__user-btn">
+                <i class="fas fa-user" aria-hidden="true"></i>
+              </div>
+            </div>
+            <div class="hero-phone__grid">
+              <div class="hero-room-btn active" data-room="obyvak" data-on="Zapnuto" data-off="Vypnuto">
+                <i class="fas fa-lightbulb" aria-hidden="true"></i>
+                <span class="hero-room-btn__label">Obývák</span>
+                <span class="hero-room-btn__status">Zapnuto</span>
+              </div>
+              <div class="hero-room-btn" data-room="kuchyn" data-on="Zapnuto" data-off="Vypnuto">
+                <i class="fas fa-mug-hot" aria-hidden="true"></i>
+                <span class="hero-room-btn__label">Kuchyň</span>
+                <span class="hero-room-btn__status">Vypnuto</span>
+              </div>
+              <div class="hero-room-btn" data-room="klima" data-on="Chlazení" data-off="Vypnuto">
+                <i class="fas fa-wind" aria-hidden="true"></i>
+                <span class="hero-room-btn__label">Klima</span>
+                <span class="hero-room-btn__status">Vypnuto</span>
+              </div>
+              <div class="hero-room-btn" data-room="zahrada" data-on="Zapnuto" data-off="Vypnuto">
+                <i class="fas fa-leaf" aria-hidden="true"></i>
+                <span class="hero-room-btn__label">Zahrada</span>
+                <span class="hero-room-btn__status">Vypnuto</span>
+              </div>
+              <div class="hero-room-btn" data-room="zaluzie" data-on="Zavřeno" data-off="Otevřeno">
+                <i class="fas fa-align-justify" aria-hidden="true"></i>
+                <span class="hero-room-btn__label">Žaluzie</span>
+                <span class="hero-room-btn__status">Otevřeno</span>
+              </div>
+              <div class="hero-room-btn" data-room="alarm" data-on="Aktivní" data-off="Vypnuto">
+                <i class="fas fa-shield-halved" aria-hidden="true"></i>
+                <span class="hero-room-btn__label">Alarm</span>
+                <span class="hero-room-btn__status">Vypnuto</span>
+              </div>
+            </div>
           </div>
-          <div>
-            <div class="hero__stat-num" id="statProjects" data-target="100">0+</div>
-            <div class="hero__stat-lbl">realizací</div>
-          </div>
-          <div>
-            <div class="hero__stat-num hero__stat-num--green">KNX</div>
-            <div class="hero__stat-lbl">certifikace</div>
-          </div>
+          <div class="hero-phone__home"></div>
         </div>
       </div>
+
     </div>
   </section>
 
@@ -1309,57 +1441,49 @@
     </div>
     <div class="ticker-outer">
 
-      <!-- Řada 1: Partneři → doleva -->
+      <!-- Řada 1: KNX + Schneider → doleva -->
       <div class="ticker-row">
         <div class="ticker-track ticker-track--left">
-          <div class="ticker-item">KNX</div>
-          <div class="ticker-item">DALI</div>
-          <div class="ticker-item">KNX</div>
-          <div class="ticker-item">DALI</div>
-          <div class="ticker-item">KNX</div>
-          <div class="ticker-item">DALI</div>
-          <div class="ticker-item">KNX</div>
-          <div class="ticker-item">DALI</div>
-          <div class="ticker-item">KNX</div>
-          <div class="ticker-item">DALI</div>
+          <div class="ticker-item"><img src="/images/logos/knx-logo.svg" alt="KNX" style="height:22px;filter:brightness(0) invert(1);opacity:0.75;"></div>
+          <div class="ticker-item"><img src="/images/logos/schneider-logo.svg" alt="Schneider Electric" style="height:20px;filter:brightness(0) invert(1);opacity:0.75;"></div>
+          <div class="ticker-item"><img src="/images/logos/abb-logo.svg" alt="ABB" style="height:22px;filter:brightness(0) invert(1);opacity:0.75;"></div>
+          <div class="ticker-item"><img src="/images/logos/knx-logo.svg" alt="KNX" style="height:22px;filter:brightness(0) invert(1);opacity:0.75;"></div>
+          <div class="ticker-item"><img src="/images/logos/schneider-logo.svg" alt="Schneider Electric" style="height:20px;filter:brightness(0) invert(1);opacity:0.75;"></div>
+          <div class="ticker-item"><img src="/images/logos/abb-logo.svg" alt="ABB" style="height:22px;filter:brightness(0) invert(1);opacity:0.75;"></div>
+          <div class="ticker-item"><img src="/images/logos/knx-logo.svg" alt="KNX" style="height:22px;filter:brightness(0) invert(1);opacity:0.75;"></div>
+          <div class="ticker-item"><img src="/images/logos/schneider-logo.svg" alt="Schneider Electric" style="height:20px;filter:brightness(0) invert(1);opacity:0.75;"></div>
           <!-- duplikát pro smyčku -->
-          <div class="ticker-item">KNX</div>
-          <div class="ticker-item">DALI</div>
-          <div class="ticker-item">KNX</div>
-          <div class="ticker-item">DALI</div>
-          <div class="ticker-item">KNX</div>
-          <div class="ticker-item">DALI</div>
-          <div class="ticker-item">KNX</div>
-          <div class="ticker-item">DALI</div>
-          <div class="ticker-item">KNX</div>
-          <div class="ticker-item">DALI</div>
+          <div class="ticker-item"><img src="/images/logos/knx-logo.svg" alt="KNX" style="height:22px;filter:brightness(0) invert(1);opacity:0.75;"></div>
+          <div class="ticker-item"><img src="/images/logos/schneider-logo.svg" alt="Schneider Electric" style="height:20px;filter:brightness(0) invert(1);opacity:0.75;"></div>
+          <div class="ticker-item"><img src="/images/logos/abb-logo.svg" alt="ABB" style="height:22px;filter:brightness(0) invert(1);opacity:0.75;"></div>
+          <div class="ticker-item"><img src="/images/logos/knx-logo.svg" alt="KNX" style="height:22px;filter:brightness(0) invert(1);opacity:0.75;"></div>
+          <div class="ticker-item"><img src="/images/logos/schneider-logo.svg" alt="Schneider Electric" style="height:20px;filter:brightness(0) invert(1);opacity:0.75;"></div>
+          <div class="ticker-item"><img src="/images/logos/abb-logo.svg" alt="ABB" style="height:22px;filter:brightness(0) invert(1);opacity:0.75;"></div>
+          <div class="ticker-item"><img src="/images/logos/knx-logo.svg" alt="KNX" style="height:22px;filter:brightness(0) invert(1);opacity:0.75;"></div>
+          <div class="ticker-item"><img src="/images/logos/schneider-logo.svg" alt="Schneider Electric" style="height:20px;filter:brightness(0) invert(1);opacity:0.75;"></div>
         </div>
       </div>
 
-      <!-- Řada 2: Dodavatelé → doprava -->
+      <!-- Řada 2: ABB + Schneider → doprava -->
       <div class="ticker-row">
         <div class="ticker-track ticker-track--right">
-          <div class="ticker-item">ABB</div>
-          <div class="ticker-item">Schneider Electric</div>
-          <div class="ticker-item">ABB</div>
-          <div class="ticker-item">Schneider Electric</div>
-          <div class="ticker-item">ABB</div>
-          <div class="ticker-item">Schneider Electric</div>
-          <div class="ticker-item">ABB</div>
-          <div class="ticker-item">Schneider Electric</div>
-          <div class="ticker-item">ABB</div>
-          <div class="ticker-item">Schneider Electric</div>
+          <div class="ticker-item"><img src="/images/logos/abb-logo.svg" alt="ABB" style="height:22px;filter:brightness(0) invert(1);opacity:0.75;"></div>
+          <div class="ticker-item"><img src="/images/logos/schneider-logo.svg" alt="Schneider Electric" style="height:20px;filter:brightness(0) invert(1);opacity:0.75;"></div>
+          <div class="ticker-item"><img src="/images/logos/knx-logo.svg" alt="KNX" style="height:22px;filter:brightness(0) invert(1);opacity:0.75;"></div>
+          <div class="ticker-item"><img src="/images/logos/abb-logo.svg" alt="ABB" style="height:22px;filter:brightness(0) invert(1);opacity:0.75;"></div>
+          <div class="ticker-item"><img src="/images/logos/schneider-logo.svg" alt="Schneider Electric" style="height:20px;filter:brightness(0) invert(1);opacity:0.75;"></div>
+          <div class="ticker-item"><img src="/images/logos/knx-logo.svg" alt="KNX" style="height:22px;filter:brightness(0) invert(1);opacity:0.75;"></div>
+          <div class="ticker-item"><img src="/images/logos/abb-logo.svg" alt="ABB" style="height:22px;filter:brightness(0) invert(1);opacity:0.75;"></div>
+          <div class="ticker-item"><img src="/images/logos/schneider-logo.svg" alt="Schneider Electric" style="height:20px;filter:brightness(0) invert(1);opacity:0.75;"></div>
           <!-- duplikát pro smyčku -->
-          <div class="ticker-item">ABB</div>
-          <div class="ticker-item">Schneider Electric</div>
-          <div class="ticker-item">ABB</div>
-          <div class="ticker-item">Schneider Electric</div>
-          <div class="ticker-item">ABB</div>
-          <div class="ticker-item">Schneider Electric</div>
-          <div class="ticker-item">ABB</div>
-          <div class="ticker-item">Schneider Electric</div>
-          <div class="ticker-item">ABB</div>
-          <div class="ticker-item">Schneider Electric</div>
+          <div class="ticker-item"><img src="/images/logos/abb-logo.svg" alt="ABB" style="height:22px;filter:brightness(0) invert(1);opacity:0.75;"></div>
+          <div class="ticker-item"><img src="/images/logos/schneider-logo.svg" alt="Schneider Electric" style="height:20px;filter:brightness(0) invert(1);opacity:0.75;"></div>
+          <div class="ticker-item"><img src="/images/logos/knx-logo.svg" alt="KNX" style="height:22px;filter:brightness(0) invert(1);opacity:0.75;"></div>
+          <div class="ticker-item"><img src="/images/logos/abb-logo.svg" alt="ABB" style="height:22px;filter:brightness(0) invert(1);opacity:0.75;"></div>
+          <div class="ticker-item"><img src="/images/logos/schneider-logo.svg" alt="Schneider Electric" style="height:20px;filter:brightness(0) invert(1);opacity:0.75;"></div>
+          <div class="ticker-item"><img src="/images/logos/knx-logo.svg" alt="KNX" style="height:22px;filter:brightness(0) invert(1);opacity:0.75;"></div>
+          <div class="ticker-item"><img src="/images/logos/abb-logo.svg" alt="ABB" style="height:22px;filter:brightness(0) invert(1);opacity:0.75;"></div>
+          <div class="ticker-item"><img src="/images/logos/schneider-logo.svg" alt="Schneider Electric" style="height:20px;filter:brightness(0) invert(1);opacity:0.75;"></div>
         </div>
       </div>
 
@@ -1942,6 +2066,39 @@
     if (!localStorage.getItem('cookieOk')) {
       document.getElementById('cookieBanner').style.display = 'flex';
     }
+  </script>
+
+  <!-- Hero phone interaktivita -->
+  <script>
+    (function() {
+      var lightMap = {
+        obyvak:  'radial-gradient(ellipse 320px 240px at 25% 68%, rgba(255,210,80,0.07) 0%, transparent 70%)',
+        kuchyn:  'radial-gradient(ellipse 240px 180px at 70% 62%, rgba(255,230,120,0.06) 0%, transparent 70%)',
+        klima:   'radial-gradient(ellipse 220px 140px at 80% 28%, rgba(100,190,255,0.06) 0%, transparent 70%)',
+        zahrada: 'radial-gradient(ellipse 260px 220px at 10% 78%, rgba(80,220,100,0.06) 0%, transparent 70%)',
+        zaluzie: 'radial-gradient(ellipse 340px 90px at 50% 52%, rgba(255,255,220,0.04) 0%, transparent 70%)',
+        alarm:   'radial-gradient(ellipse 340px 340px at 50% 50%, rgba(0,107,182,0.08) 0%, transparent 70%)'
+      };
+      var lightFx = document.getElementById('heroLightFx');
+
+      function updateLights() {
+        var active = document.querySelectorAll('.hero-room-btn.active');
+        if (!active.length) { lightFx.style.background = 'none'; return; }
+        var grads = Array.from(active).map(function(b){ return lightMap[b.dataset.room]; }).filter(Boolean);
+        lightFx.style.background = grads.join(', ');
+      }
+
+      document.querySelectorAll('.hero-room-btn').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          var isActive = this.classList.toggle('active');
+          this.querySelector('.hero-room-btn__status').textContent = isActive ? this.dataset.on : this.dataset.off;
+          updateLights();
+        });
+      });
+
+      updateLights();
+      setTimeout(function(){ var z = document.querySelector('.hero-room-btn[data-room="zahrada"]'); if(z) z.click(); }, 1800);
+    })();
   </script>
 
 
