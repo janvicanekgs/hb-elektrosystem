@@ -606,8 +606,20 @@
     /* ================================================
        HERO RAYCAST – nové prvky
     ================================================ */
-    .hero__overlay { background: rgba(13,25,39,0.90) !important; }
-    .hero__slide { animation: none !important; opacity: 0.12 !important; filter: saturate(0.2) brightness(0.8) !important; }
+    .hero__overlay { background: rgba(13,25,39,0.60) !important; }
+    .hero__slide { animation: none !important; opacity: 0.55 !important; filter: saturate(0.8) brightness(0.9) !important; }
+
+    /* Hero 2-column layout */
+    .hero-container-row {
+      display: flex; flex-direction: row; align-items: center;
+      gap: 64px; padding-top: 80px; padding-bottom: 80px;
+      position: relative; z-index: 2;
+    }
+    .hero-text-col { flex: 1; min-width: 0; }
+    @media (max-width: 860px) {
+      .hero-container-row { flex-direction: column; gap: 36px; text-align: center; padding-top: 56px; padding-bottom: 48px; }
+      .hero-text-col .hero__actions { justify-content: center; }
+    }
 
     .hero-badge {
       display: inline-flex; align-items: center; gap: 8px;
@@ -1240,34 +1252,30 @@
     <div class="hero__slide" style="background-image:url('/images/hero2.jpg'); background-position: center;"></div>
     <div class="hero__overlay"></div>
     <!-- Světelné efekty na fotce -->
-    <div id="heroLightFx" style="position:absolute;inset:0;pointer-events:none;z-index:1;transition:background 0.65s ease;"></div>
+    <div id="heroLightFx" style="position:absolute;inset:0;pointer-events:none;z-index:1;transition:background 0.65s ease;mix-blend-mode:screen;"></div>
 
-    <div class="container" style="display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:72px;padding-bottom:64px;padding-left:24px;padding-right:24px;width:100%;max-width:100%;position:relative;z-index:2;">
+    <div class="container hero-container-row">
 
-      <!-- Badge -->
-      <div class="hero-badge">
-        <span class="hero-badge__dot"></span>
-        KNX &middot; Chytrý dům &middot; Komplexní elektro
+      <!-- Vlevo: text -->
+      <div class="hero-text-col">
+        <div class="hero-badge">
+          <span class="hero-badge__dot"></span>
+          KNX &middot; Chytrý dům &middot; Komplexní elektro
+        </div>
+        <h1 class="hero__title" style="letter-spacing:-2px;font-size:clamp(36px,5.5vw,64px);margin-bottom:16px;">
+          Vše pod<br><span class="hero__title--blue">kontrolou.</span>
+        </h1>
+        <p class="hero__sub" style="max-width:420px;margin-bottom:32px;">
+          Chytré domácnosti, KNX systémy a komplexní elektroinstalace. Na klíč.
+        </p>
+        <div class="hero__actions">
+          <a href="kontakt.html" class="btn btn-primary">Nezávazná poptávka</a>
+          <a href="reference.html" class="btn btn-outline">Naše realizace</a>
+        </div>
       </div>
 
-      <!-- Headline -->
-      <h1 class="hero__title hero__title--center">
-        Vše pod<br><span class="hero__title--blue">kontrolou.</span>
-      </h1>
-
-      <!-- Subtext -->
-      <p class="hero__sub hero__sub--center">
-        Chytré domácnosti, KNX systémy a komplexní<br>elektroinstalace. Na klíč.
-      </p>
-
-      <!-- CTA tlačítka -->
-      <div class="hero__actions" style="justify-content:center;margin-bottom:44px;">
-        <a href="kontakt.html" class="btn btn-primary">Nezávazná poptávka</a>
-        <a href="reference.html" class="btn btn-outline">Naše realizace</a>
-      </div>
-
-      <!-- Phone mockup -->
-      <div class="hero-phone-wrap">
+      <!-- Vpravo: phone mockup -->
+      <div class="hero-phone-wrap" style="flex-shrink:0;">
         <div class="hero-phone-glow"></div>
         <div class="hero-phone" id="heroPhone">
           <div class="hero-phone__island"></div>
@@ -2072,12 +2080,12 @@
   <script>
     (function() {
       var lightMap = {
-        obyvak:  'radial-gradient(ellipse 320px 240px at 25% 68%, rgba(255,210,80,0.07) 0%, transparent 70%)',
-        kuchyn:  'radial-gradient(ellipse 240px 180px at 70% 62%, rgba(255,230,120,0.06) 0%, transparent 70%)',
-        klima:   'radial-gradient(ellipse 220px 140px at 80% 28%, rgba(100,190,255,0.06) 0%, transparent 70%)',
-        zahrada: 'radial-gradient(ellipse 260px 220px at 10% 78%, rgba(80,220,100,0.06) 0%, transparent 70%)',
-        zaluzie: 'radial-gradient(ellipse 340px 90px at 50% 52%, rgba(255,255,220,0.04) 0%, transparent 70%)',
-        alarm:   'radial-gradient(ellipse 340px 340px at 50% 50%, rgba(0,107,182,0.08) 0%, transparent 70%)'
+        obyvak:  'radial-gradient(ellipse 480px 360px at 20% 65%, rgba(255,220,80,0.55) 0%, transparent 70%)',
+        kuchyn:  'radial-gradient(ellipse 360px 260px at 65% 60%, rgba(255,235,100,0.50) 0%, transparent 70%)',
+        klima:   'radial-gradient(ellipse 320px 200px at 75% 25%, rgba(130,210,255,0.48) 0%, transparent 70%)',
+        zahrada: 'radial-gradient(ellipse 380px 300px at 8% 78%, rgba(60,230,90,0.48) 0%, transparent 70%)',
+        zaluzie: 'radial-gradient(ellipse 100% 120px at 50% 50%, rgba(255,255,200,0.35) 0%, transparent 70%)',
+        alarm:   'radial-gradient(circle 500px at 50% 50%, rgba(0,107,182,0.42) 0%, transparent 70%)'
       };
       var lightFx = document.getElementById('heroLightFx');
 
