@@ -701,6 +701,104 @@
     .hero-room-btn.active .hero-room-btn__status { color: rgba(255,255,255,0.55); }
 
     /* ================================================
+       HERO ANIMACE – světla, žaluzie, alarm, klima
+    ================================================ */
+    #heroAnimLights { position:absolute;inset:0;pointer-events:none;z-index:1;mix-blend-mode:screen; }
+    #heroAnimOverlays { position:absolute;inset:0;pointer-events:none;z-index:1;overflow:hidden; }
+
+    /* Lamp glow */
+    .hanim-lamp { position:absolute;pointer-events:none;opacity:0;transition:opacity .8s ease; }
+    .hanim-lamp.on { opacity:1; }
+    .hanim-lamp__point {
+      position:absolute;width:64px;height:64px;border-radius:50%;
+      background:radial-gradient(circle,#fffadc 0%,#ffd040 40%,rgba(255,170,20,.3) 70%,transparent 100%);
+      transform:translate(-50%,-50%);
+      box-shadow:0 0 40px rgba(255,210,80,.8),0 0 90px rgba(255,170,20,.35);
+      animation:lampFlicker 4s ease-in-out infinite;
+    }
+    .hanim-lamp__cone {
+      position:absolute;width:520px;height:460px;
+      background:radial-gradient(ellipse at 50% 0%,rgba(255,230,100,.48) 0%,rgba(255,200,50,.18) 35%,transparent 70%);
+      transform:translateX(-50%);top:0;
+    }
+    .hanim-lamp--cool .hanim-lamp__point {
+      background:radial-gradient(circle,#f0faff 0%,#c8e8ff 40%,rgba(180,220,255,.3) 70%,transparent 100%);
+      box-shadow:0 0 40px rgba(190,230,255,.8),0 0 90px rgba(160,210,255,.3);
+    }
+    .hanim-lamp--cool .hanim-lamp__cone {
+      background:radial-gradient(ellipse at 50% 0%,rgba(190,230,255,.42) 0%,rgba(160,210,255,.15) 35%,transparent 70%);
+    }
+    .hanim-lamp--green .hanim-lamp__point {
+      background:radial-gradient(circle,#e0ffe0 0%,#60d060 40%,rgba(40,160,40,.3) 70%,transparent 100%);
+      box-shadow:0 0 40px rgba(60,200,60,.7),0 0 90px rgba(30,150,30,.3);
+    }
+    .hanim-lamp--green .hanim-lamp__cone {
+      background:radial-gradient(ellipse at 50% 0%,rgba(60,210,80,.38) 0%,rgba(40,180,60,.12) 40%,transparent 70%);
+      height:300px;
+    }
+    @keyframes lampFlicker {
+      0%,100%{transform:translate(-50%,-50%) scale(1);opacity:1}
+      33%{transform:translate(-50%,-50%) scale(1.05);opacity:.87}
+      66%{transform:translate(-50%,-50%) scale(.97);opacity:.95}
+    }
+
+    /* Žaluzie */
+    .hanim-blinds { position:absolute; }
+    .hanim-blinds__track { max-height:0;overflow:hidden;transition:max-height 1.7s cubic-bezier(.3,0,.2,1); }
+    .hanim-blinds.on .hanim-blinds__track { max-height:900px; }
+    .hanim-blinds__slats {
+      height:900px;
+      background:repeating-linear-gradient(to bottom,
+        rgba(10,18,28,.96) 0px,rgba(10,18,28,.96) 14px,
+        rgba(22,38,52,.60) 14px,rgba(22,38,52,.60) 16px);
+    }
+
+    /* Alarm */
+    .hanim-alarm { position:absolute;opacity:0;transition:opacity .4s ease; }
+    .hanim-alarm.on { opacity:1; }
+    .hanim-alarm__device {
+      width:34px;height:52px;background:rgba(18,28,40,.9);
+      border-radius:7px;border:1.5px solid rgba(255,255,255,.12);
+      display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+      box-shadow:0 4px 20px rgba(0,0,0,.55);
+    }
+    .hanim-alarm__led {
+      position:relative;width:10px;height:10px;border-radius:50%;
+      background:#ff2222;
+      box-shadow:0 0 8px rgba(255,30,30,.9),0 0 20px rgba(255,0,0,.5);
+      animation:alarmPulse 1s ease-in-out infinite;
+    }
+    .hanim-alarm__ring {
+      position:absolute;top:50%;left:50%;
+      width:10px;height:10px;border-radius:50%;
+      border:2px solid rgba(255,30,30,.7);
+      animation:alarmRing 1s ease-out infinite;
+    }
+    @keyframes alarmPulse {
+      0%,100%{opacity:1;box-shadow:0 0 8px rgba(255,30,30,.9),0 0 20px rgba(255,0,0,.5)}
+      50%{opacity:.35;box-shadow:0 0 3px rgba(255,30,30,.4)}
+    }
+    @keyframes alarmRing {
+      0%{transform:translate(-50%,-50%) scale(1);opacity:.7}
+      100%{transform:translate(-50%,-50%) scale(4.5);opacity:0}
+    }
+
+    /* Klima vzduch */
+    .hanim-klima { position:absolute;inset:0;opacity:0;transition:opacity .8s ease; }
+    .hanim-klima.on { opacity:1; }
+    .hanim-klima__s {
+      position:absolute;height:2px;border-radius:2px;
+      background:linear-gradient(to right,transparent 0%,rgba(180,230,255,.6) 30%,rgba(210,245,255,.8) 60%,transparent 100%);
+      animation:airFlow 3.2s ease-in-out infinite;
+    }
+    @keyframes airFlow {
+      0%{transform:translateX(-220px);opacity:0;width:80px}
+      12%{opacity:1}
+      80%{opacity:.8}
+      100%{transform:translateX(800px);opacity:0;width:220px}
+    }
+
+    /* ================================================
        SEKCE: NAŠE SLUŽBY
     ================================================ */
     .services-carousel-wrap {
@@ -1251,8 +1349,25 @@
   <section class="hero">
     <div class="hero__slide" style="background-image:url('/images/hero2.jpg'); background-position: center;"></div>
     <div class="hero__overlay"></div>
-    <!-- Světelné efekty na fotce -->
-    <div id="heroLightFx" style="position:absolute;inset:0;pointer-events:none;z-index:1;transition:background 0.65s ease;mix-blend-mode:screen;"></div>
+    <!-- Animační vrstva 1: světla (mix-blend-mode:screen) -->
+    <div id="heroAnimLights">
+      <div class="hanim-lamp on" id="hanim-obyvak" style="left:35%;top:0;"><div class="hanim-lamp__point"></div><div class="hanim-lamp__cone"></div></div>
+      <div class="hanim-lamp hanim-lamp--cool" id="hanim-kuchyn" style="left:62%;top:0;"><div class="hanim-lamp__point"></div><div class="hanim-lamp__cone"></div></div>
+      <div class="hanim-lamp hanim-lamp--green" id="hanim-zahrada" style="left:18%;top:25%;"><div class="hanim-lamp__point"></div><div class="hanim-lamp__cone"></div></div>
+    </div>
+    <!-- Animační vrstva 2: překryvy -->
+    <div id="heroAnimOverlays">
+      <div class="hanim-blinds" id="hanim-zaluzie" style="left:50%;top:0;width:300px;height:100%;transform:translateX(-50%);"><div class="hanim-blinds__track"><div class="hanim-blinds__slats"></div></div></div>
+      <div class="hanim-alarm" id="hanim-alarm" style="right:40%;top:22%;"><div class="hanim-alarm__device"><div class="hanim-alarm__led"><div class="hanim-alarm__ring"></div></div><i class="fas fa-shield-halved" style="font-size:11px;color:rgba(255,255,255,.25);"></i></div></div>
+      <div class="hanim-klima" id="hanim-klima">
+        <div class="hanim-klima__s" style="top:34%;left:5%;animation-delay:.0s;"></div>
+        <div class="hanim-klima__s" style="top:40%;left:14%;animation-delay:.7s;"></div>
+        <div class="hanim-klima__s" style="top:46%;left:3%;animation-delay:1.4s;"></div>
+        <div class="hanim-klima__s" style="top:38%;left:22%;animation-delay:2.1s;"></div>
+        <div class="hanim-klima__s" style="top:52%;left:9%;animation-delay:.35s;"></div>
+        <div class="hanim-klima__s" style="top:43%;left:28%;animation-delay:1.05s;"></div>
+      </div>
+    </div>
 
     <div class="container hero-container-row">
 
@@ -2079,33 +2194,36 @@
   <!-- Hero phone interaktivita -->
   <script>
     (function() {
-      var lightMap = {
-        obyvak:  'radial-gradient(ellipse 480px 360px at 20% 65%, rgba(255,220,80,0.55) 0%, transparent 70%)',
-        kuchyn:  'radial-gradient(ellipse 360px 260px at 65% 60%, rgba(255,235,100,0.50) 0%, transparent 70%)',
-        klima:   'radial-gradient(ellipse 320px 200px at 75% 25%, rgba(130,210,255,0.48) 0%, transparent 70%)',
-        zahrada: 'radial-gradient(ellipse 380px 300px at 8% 78%, rgba(60,230,90,0.48) 0%, transparent 70%)',
-        zaluzie: 'radial-gradient(ellipse 100% 120px at 50% 50%, rgba(255,255,200,0.35) 0%, transparent 70%)',
-        alarm:   'radial-gradient(circle 500px at 50% 50%, rgba(0,107,182,0.42) 0%, transparent 70%)'
+      var animMap = {
+        obyvak:  'hanim-obyvak',
+        kuchyn:  'hanim-kuchyn',
+        klima:   'hanim-klima',
+        zahrada: 'hanim-zahrada',
+        zaluzie: 'hanim-zaluzie',
+        alarm:   'hanim-alarm'
       };
-      var lightFx = document.getElementById('heroLightFx');
 
-      function updateLights() {
-        var active = document.querySelectorAll('.hero-room-btn.active');
-        if (!active.length) { lightFx.style.background = 'none'; return; }
-        var grads = Array.from(active).map(function(b){ return lightMap[b.dataset.room]; }).filter(Boolean);
-        lightFx.style.background = grads.join(', ');
+      function setAnim(room, state) {
+        var el = document.getElementById(animMap[room]);
+        if (el) el.classList.toggle('on', state);
       }
 
       document.querySelectorAll('.hero-room-btn').forEach(function(btn) {
         btn.addEventListener('click', function() {
           var isActive = this.classList.toggle('active');
           this.querySelector('.hero-room-btn__status').textContent = isActive ? this.dataset.on : this.dataset.off;
-          updateLights();
+          setAnim(this.dataset.room, isActive);
         });
       });
 
-      updateLights();
-      setTimeout(function(){ var z = document.querySelector('.hero-room-btn[data-room="zahrada"]'); if(z) z.click(); }, 1800);
+      // Init: obyvak starts on
+      setAnim('obyvak', true);
+
+      // Auto demo: kuchyň se rozsvítí po 2s
+      setTimeout(function(){
+        var btn = document.querySelector('.hero-room-btn[data-room="kuchyn"]');
+        if (btn && !btn.classList.contains('active')) btn.click();
+      }, 2000);
     })();
   </script>
 
