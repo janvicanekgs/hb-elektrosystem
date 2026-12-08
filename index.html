@@ -798,6 +798,43 @@
       100%{transform:translateX(800px);opacity:0;width:220px}
     }
 
+    /* Hero hotspoty */
+    #heroHotspots { position:absolute;inset:0;z-index:3;pointer-events:none; }
+    .hero-hotspot {
+      position:absolute; width:38px; height:38px; border-radius:50%;
+      background:rgba(0,107,182,0.18); border:1.5px solid rgba(0,107,182,0.55);
+      cursor:pointer; transform:translate(-50%,-50%);
+      display:flex; align-items:center; justify-content:center;
+      pointer-events:all; transition:background .2s,border-color .2s;
+      backdrop-filter:blur(2px);
+    }
+    .hero-hotspot::after {
+      content:''; position:absolute; inset:-1px; border-radius:50%;
+      border:1.5px solid rgba(0,107,182,0.4);
+      animation:hotspotRing 2.4s ease-out infinite;
+    }
+    .hero-hotspot:hover { background:rgba(0,107,182,0.35); border-color:rgba(0,107,182,0.9); }
+    .hero-hotspot.active { background:rgba(0,107,182,0.42); border-color:rgba(100,180,255,0.85); }
+    .hero-hotspot i { font-size:12px; color:rgba(255,255,255,0.85); pointer-events:none; }
+    .hero-hotspot__label {
+      position:absolute; bottom:calc(100% + 8px); left:50%;
+      transform:translateX(-50%);
+      background:rgba(10,20,33,0.92); color:#fff;
+      padding:5px 11px; border-radius:20px;
+      font-size:11px; font-weight:600; letter-spacing:.4px;
+      white-space:nowrap; pointer-events:none;
+      opacity:0; transition:opacity .18s;
+      font-family:var(--f-body); border:1px solid rgba(255,255,255,.08);
+    }
+    .hero-hotspot:hover .hero-hotspot__label { opacity:1; }
+    @keyframes hotspotRing {
+      0%{transform:scale(1);opacity:.6}
+      100%{transform:scale(2.4);opacity:0}
+    }
+
+    /* Skrýt staré hero-room-btn pokud zůstanou */
+    .hero-phone-wrap { display:none !important; }
+
     /* ================================================
        SEKCE: NAŠE SLUŽBY
     ================================================ */
@@ -1351,14 +1388,20 @@
     <div class="hero__overlay"></div>
     <!-- Animační vrstva 1: světla (mix-blend-mode:screen) -->
     <div id="heroAnimLights">
-      <div class="hanim-lamp on" id="hanim-obyvak" style="left:35%;top:0;"><div class="hanim-lamp__point"></div><div class="hanim-lamp__cone"></div></div>
-      <div class="hanim-lamp hanim-lamp--cool" id="hanim-kuchyn" style="left:62%;top:0;"><div class="hanim-lamp__point"></div><div class="hanim-lamp__cone"></div></div>
-      <div class="hanim-lamp hanim-lamp--green" id="hanim-zahrada" style="left:18%;top:25%;"><div class="hanim-lamp__point"></div><div class="hanim-lamp__cone"></div></div>
+      <!-- Lustr: přesně nad lampou ve fotce (~40% x, horní okraj) -->
+      <div class="hanim-lamp on" id="hanim-obyvak" style="left:40%;top:0;"><div class="hanim-lamp__point"></div><div class="hanim-lamp__cone"></div></div>
+      <!-- Klima: chladné světlo vpravo -->
+      <div class="hanim-lamp hanim-lamp--cool" id="hanim-kuchyn" style="left:68%;top:0;"><div class="hanim-lamp__point"></div><div class="hanim-lamp__cone"></div></div>
+      <!-- Zahrada: zelené světlo skrz okno -->
+      <div class="hanim-lamp hanim-lamp--green" id="hanim-zahrada" style="left:38%;top:35%;"><div class="hanim-lamp__point"></div><div class="hanim-lamp__cone"></div></div>
     </div>
     <!-- Animační vrstva 2: překryvy -->
     <div id="heroAnimOverlays">
-      <div class="hanim-blinds" id="hanim-zaluzie" style="left:50%;top:0;width:300px;height:100%;transform:translateX(-50%);"><div class="hanim-blinds__track"><div class="hanim-blinds__slats"></div></div></div>
-      <div class="hanim-alarm" id="hanim-alarm" style="right:40%;top:22%;"><div class="hanim-alarm__device"><div class="hanim-alarm__led"><div class="hanim-alarm__ring"></div></div><i class="fas fa-shield-halved" style="font-size:11px;color:rgba(255,255,255,.25);"></i></div></div>
+      <!-- Žaluzie: pokrývají okno (cca 20–62 % šířky fotky) -->
+      <div class="hanim-blinds" id="hanim-zaluzie" style="left:20%;top:0;width:42%;height:100%;"><div class="hanim-blinds__track"><div class="hanim-blinds__slats"></div></div></div>
+      <!-- Alarm: KNX panel na zdi vpravo (~84 % x, 14 % y) -->
+      <div class="hanim-alarm" id="hanim-alarm" style="left:84%;top:14%;"><div class="hanim-alarm__device"><div class="hanim-alarm__led"><div class="hanim-alarm__ring"></div></div><i class="fas fa-shield-halved" style="font-size:11px;color:rgba(255,255,255,.25);"></i></div></div>
+      <!-- Klima: proudy vzduchu -->
       <div class="hanim-klima" id="hanim-klima">
         <div class="hanim-klima__s" style="top:34%;left:5%;animation-delay:.0s;"></div>
         <div class="hanim-klima__s" style="top:40%;left:14%;animation-delay:.7s;"></div>
@@ -1369,14 +1412,32 @@
       </div>
     </div>
 
-    <div class="container hero-container-row">
+    <!-- Klikatelné hotspoty přes foto -->
+    <div id="heroHotspots">
+      <!-- Lustr – nad lampou ve fotce -->
+      <button class="hero-hotspot active" data-room="obyvak" style="left:40%;top:14%;">
+        <i class="fas fa-lightbulb"></i>
+        <span class="hero-hotspot__label">Osvětlení</span>
+      </button>
+      <!-- Žaluzie – ikona na KNX panelu (dolní levá) -->
+      <button class="hero-hotspot" data-room="zaluzie" style="left:83%;top:29%;">
+        <i class="fas fa-align-justify"></i>
+        <span class="hero-hotspot__label">Žaluzie</span>
+      </button>
+      <!-- Alarm – ikona na KNX panelu (dolní pravá) -->
+      <button class="hero-hotspot" data-room="alarm" style="left:89.5%;top:29%;">
+        <i class="fas fa-shield-halved"></i>
+        <span class="hero-hotspot__label">Alarm</span>
+      </button>
+      <!-- Klima – na tabletu -->
+      <button class="hero-hotspot" data-room="klima" style="left:51%;top:63%;">
+        <i class="fas fa-wind"></i>
+        <span class="hero-hotspot__label">Klima</span>
+      </button>
+    </div>
 
-      <!-- Vlevo: text -->
+    <div class="container hero-container-row">
       <div class="hero-text-col">
-        <div class="hero-badge">
-          <span class="hero-badge__dot"></span>
-          KNX &middot; Chytrý dům &middot; Komplexní elektro
-        </div>
         <h1 class="hero__title" style="letter-spacing:-2px;font-size:clamp(36px,5.5vw,64px);margin-bottom:16px;">
           Inteligentní dům<br><span class="hero__title--blue">od A do Z.</span>
         </h1>
@@ -1388,59 +1449,6 @@
           <a href="reference.html" class="btn btn-outline">Naše realizace</a>
         </div>
       </div>
-
-      <!-- Vpravo: phone mockup -->
-      <div class="hero-phone-wrap" style="flex-shrink:0;">
-        <div class="hero-phone-glow"></div>
-        <div class="hero-phone" id="heroPhone">
-          <div class="hero-phone__island"></div>
-          <div class="hero-phone__screen">
-            <div class="hero-phone__header">
-              <div>
-                <div class="hero-phone__app-label">H&amp;B Smart</div>
-                <div class="hero-phone__app-room">Dům</div>
-              </div>
-              <div class="hero-phone__user-btn">
-                <i class="fas fa-user" aria-hidden="true"></i>
-              </div>
-            </div>
-            <div class="hero-phone__grid">
-              <div class="hero-room-btn active" data-room="obyvak" data-on="Zapnuto" data-off="Vypnuto">
-                <i class="fas fa-lightbulb" aria-hidden="true"></i>
-                <span class="hero-room-btn__label">Obývák</span>
-                <span class="hero-room-btn__status">Zapnuto</span>
-              </div>
-              <div class="hero-room-btn" data-room="kuchyn" data-on="Zapnuto" data-off="Vypnuto">
-                <i class="fas fa-mug-hot" aria-hidden="true"></i>
-                <span class="hero-room-btn__label">Kuchyň</span>
-                <span class="hero-room-btn__status">Vypnuto</span>
-              </div>
-              <div class="hero-room-btn" data-room="klima" data-on="Chlazení" data-off="Vypnuto">
-                <i class="fas fa-wind" aria-hidden="true"></i>
-                <span class="hero-room-btn__label">Klima</span>
-                <span class="hero-room-btn__status">Vypnuto</span>
-              </div>
-              <div class="hero-room-btn" data-room="zahrada" data-on="Zapnuto" data-off="Vypnuto">
-                <i class="fas fa-leaf" aria-hidden="true"></i>
-                <span class="hero-room-btn__label">Zahrada</span>
-                <span class="hero-room-btn__status">Vypnuto</span>
-              </div>
-              <div class="hero-room-btn" data-room="zaluzie" data-on="Zavřeno" data-off="Otevřeno">
-                <i class="fas fa-align-justify" aria-hidden="true"></i>
-                <span class="hero-room-btn__label">Žaluzie</span>
-                <span class="hero-room-btn__status">Otevřeno</span>
-              </div>
-              <div class="hero-room-btn" data-room="alarm" data-on="Aktivní" data-off="Vypnuto">
-                <i class="fas fa-shield-halved" aria-hidden="true"></i>
-                <span class="hero-room-btn__label">Alarm</span>
-                <span class="hero-room-btn__status">Vypnuto</span>
-              </div>
-            </div>
-          </div>
-          <div class="hero-phone__home"></div>
-        </div>
-      </div>
-
     </div>
   </section>
 
@@ -2208,22 +2216,16 @@
         if (el) el.classList.toggle('on', state);
       }
 
-      document.querySelectorAll('.hero-room-btn').forEach(function(btn) {
+      // Klik na hotspot
+      document.querySelectorAll('.hero-hotspot').forEach(function(btn) {
         btn.addEventListener('click', function() {
           var isActive = this.classList.toggle('active');
-          this.querySelector('.hero-room-btn__status').textContent = isActive ? this.dataset.on : this.dataset.off;
           setAnim(this.dataset.room, isActive);
         });
       });
 
-      // Init: obyvak starts on
+      // Init: obyvak zapnut od začátku
       setAnim('obyvak', true);
-
-      // Auto demo: kuchyň se rozsvítí po 2s
-      setTimeout(function(){
-        var btn = document.querySelector('.hero-room-btn[data-room="kuchyn"]');
-        if (btn && !btn.classList.contains('active')) btn.click();
-      }, 2000);
     })();
   </script>
 
